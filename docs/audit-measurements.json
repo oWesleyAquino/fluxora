@@ -1,0 +1,15 @@
+﻿{
+    "date":  "2026-10-30",
+    "environment":  "Windows, Node 24.18.0, Chromium local, production build, no throttling",
+    "navigationSamples":  112,
+    "domContentLoadedMs":  {
+                               "min":  21.5,
+                               "max":  60.399999976158142
+                           },
+    "maxResourceEntries":  52,
+    "emittedChunks":  {
+                          "count":  41,
+                          "totalBytes":  1464171
+                      },
+    "limitations":  "DCL is not interactive readiness, LCP or field measurement; JS chunks aggregate is not page download size."
+}

@@ -1,3 +1,13 @@
+## Fluxora — orientações do projeto
+
+- O produto é uma plataforma de gestão clínica multidisciplinar. Não trate pacientes como leads nem represente cuidado clínico como funil comercial.
+- Leia `docs/product-brief.md`, `docs/ux-guidelines.md`, `docs/design-system.md` e `docs/permissions.md` antes de alterar fluxos centrais.
+- Preserve TypeScript strict, acessibilidade WCAG 2.2 AA, navegação por teclado, responsividade, privacidade e estados honestos. Não apresente telas demonstrativas como operações reais.
+- Dados, contas e valores do demo são inteiramente fictícios e públicos. A autenticação e os perfis atuais simulam UX; não são controles de segurança ou RBAC.
+- Não adicione credenciais, informações reais de pacientes, segredos, integrações de pagamento ou dados clínicos reais.
+- Para funcionalidades que ainda não existem, mostre claramente indisponibilidade/estado vazio. Não use botões com aparência funcional para ações inativas.
+- Verifique com `npm run lint`, `npx tsc --noEmit` e `npm run build` após mudanças de aplicação.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

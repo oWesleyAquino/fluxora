@@ -1,0 +1,26 @@
+import type { ProjectData, Project, Task, Stage, Sector } from "./types";
+import { stages } from "./types";
+const at = "2026-10-26T12:00:00Z";
+export function createProjectSeed(): ProjectData {
+    const definitions: {
+        id: string;
+        name: string;
+        category: string;
+        sector: Sector;
+        manager: string;
+        members: string[];
+        shared: Sector[];
+        due: string;
+        status: Project["status"];
+        priority: Project["priority"];
+        titles: string[];
+    }[] = [
+        { id: "project-centro", name: "Implantação da Unidade Centro", category: "Expansão", sector: "Operações", manager: "pro-camila", members: ["account-reception", "pro-rafael"], shared: ["Recepção", "Equipe assistencial"], due: "2026-11-20", status: "active", priority: "high", titles: ["Configurar agendas da unidade", "Organizar salas de atendimento", "Conferir cadastro da equipe", "Preparar treinamento da recepção", "Conferir equipamentos de apoio"] },
+        { id: "project-finance", name: "Organização Financeira", category: "Financeiro", sector: "Financeiro", manager: "account-finance", members: ["pro-camila"], shared: ["Financeiro"], due: "2026-11-10", status: "active", priority: "high", titles: ["Revisar cobranças pendentes", "Conferir pacotes de sessões", "Validar repasses profissionais", "Padronizar relatórios administrativos"] },
+        { id: "project-service", name: "Melhoria do Atendimento", category: "Processos", sector: "Recepção", manager: "pro-camila", members: ["account-reception", "pro-beatriz", "pro-marina"], shared: ["Recepção", "Equipe assistencial"], due: "2026-11-13", status: "active", priority: "normal", titles: ["Revisar fluxo de agendamento", "Organizar orientações administrativas", "Atualizar procedimentos da recepção", "Avaliar pontos de espera"] },
+        { id: "project-infra", name: "Infraestrutura e Equipamentos", category: "Infraestrutura", sector: "Operações", manager: "pro-camila", members: ["pro-rafael", "account-reception"], shared: ["Recepção"], due: "2026-12-04", status: "planned", priority: "normal", titles: ["Organizar manutenção preventiva", "Conferir inventário de equipamentos", "Planejar melhorias de infraestrutura"] },
+    ];
+    const projects: Project[] = definitions.map(d => ({ id: d.id, name: d.name, description: `Organização administrativa da Clínica Aurora: ${d.category.toLocaleLowerCase("pt-BR")}. Trabalhe somente com informações sintéticas; não inclua registros de atendimento ou planos de cuidado.`, category: d.category, unit: "Clínica Aurora · Unidade Centro (planejada)", unitId:"unit-aurora", sector: d.sector, managerId: d.manager, participants: d.members, sharedSectors: d.shared, startDate: "2026-10-26", dueDate: d.due, status: d.status, priority: d.priority, columns: Object.entries(stages).map(([id, name]) => ({ id: id as Stage, name })), milestones: [{ id: `${d.id}-milestone`, title: "Revisão administrativa com a equipe", done: false }], revision: 1, createdAt: at, updatedAt: at, attachments: [] }));
+    const tasks: Task[] = definitions.flatMap((d, index) => d.titles.map((title, i) => ({ id: `task-${index + 1}-${i + 1}`, projectId: d.id, title, description: "Confira os itens administrativos com a equipe responsável. Registre os próximos passos neste espaço, sem conteúdo clínico ou dados pessoais reais.", assigneeId: d.sector === "Financeiro" ? "account-finance" : ["account-reception", "pro-rafael", "pro-camila", "account-reception", "pro-marina"][i % 5], participants: [], sector: d.sector === "Financeiro" ? "Financeiro" : i === 0 || i === 3 ? "Recepção" : "Operações", priority: i === 0 ? "high" : "normal", stage: (["doing", "done", "review", "todo", "backlog"] as Stage[])[i % 5], dueDate: ["2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03"][i % 5], checklist: [{ id: `check-${index}-${i}-1`, title: "Conferir informações administrativas", done: i === 1 }, { id: `check-${index}-${i}-2`, title: "Registrar alinhamento da equipe", done: i === 1 }], subtasks: i === 0 ? [{ id: `sub-${index}-${i}`, title: "Separar material de apoio", done: false, assigneeId: d.sector === "Financeiro" ? "account-finance" : "account-reception" }] : [], revision: 1, order: i, createdAt: at, updatedAt: at, archived: false, routineId: null, occurrenceDate: null, attachments: [] })));
+    return { projects, tasks, comments: [{ id: "comment-seed", taskId: "task-1-1", authorId: "account-reception", at, content: "Vamos conferir os horários antes do alinhamento administrativo da equipe." }], events: projects.map(p => ({ id: `event-${p.id}`, projectId: p.id, taskId: null, authorId: p.managerId, at, message: "Projeto criado para organização administrativa da Clínica Aurora." })), routines: [{ id: "routine-agenda", revision: 1, name: "Conferir agenda do dia seguinte", projectId: "project-service", sector: "Recepção", assigneeId: "account-reception", frequency: "daily", startDate: "2026-10-29", nextDate: "2026-10-29", active: true }, { id: "routine-finance", revision: 1, name: "Revisar cobranças pendentes", projectId: "project-finance", sector: "Financeiro", assigneeId: "account-finance", frequency: "weekly", startDate: "2026-10-29", nextDate: "2026-10-29", active: true }] };
+}

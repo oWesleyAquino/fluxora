@@ -1,0 +1,6 @@
+export type PortalPreferences = { channel: "email" | "phone" | "none"; appointmentUpdates: boolean; financialUpdates: boolean; hideAmounts: boolean };
+export type PortalNotification = { id: string; patientId: string; kind: "appointment" | "document" | "charge" | "payment" | "administrative"; title: string; message: string; target: "appointment" | "document" | "charge" | "payments" | "profile" | "notice"; targetId: string; at: string; readAt: string | null };
+export type PatientUpload = { id: string; patientId: string; appointmentId: string; title: string; filename: string; content: string; createdAt: string };
+export type PortalData = { preferences: PortalPreferences; notifications: PortalNotification[]; uploads: PatientUpload[] };
+export type PortalBooking = { serviceId: string; professionalId: string; date: string; time: string; unitId?: string; roomId?: string };
+export type PortalCommand = { type: "book"; input: PortalBooking } | { type: "reschedule"; id: string; input: PortalBooking } | { type: "cancel"; id: string } | { type: "read"; id: string | "all" } | { type: "preferences"; input: PortalPreferences } | { type: "upload"; appointmentId: string; title: string; filename: string; content: string; synthetic: boolean };

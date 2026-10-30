@@ -1,0 +1,38 @@
+.stack { display: grid; gap: 20px; min-width: 0; }
+.panel { padding: 24px; min-width: 0; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.panel h3 { margin: 0 0 8px; font-size: 15px; }
+.panel p { overflow-wrap: anywhere; }
+.scope { display: grid; gap: 8px; max-width: 520px; }
+.scope select, .field :is(input,select,textarea), .search { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; background: var(--surface); color: var(--text); font: inherit; }
+.field textarea { resize: vertical; line-height: 1.65; }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 600; }
+.field small, .muted { color: var(--muted); font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.actions :global(.button) { min-height: 44px; }
+.list { display: grid; gap: 12px; padding: 0; margin: 16px 0; list-style: none; }
+.item { padding: 18px; border: 1px solid var(--border); border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; min-width: 0; transition: border-color 160ms ease, background-color 160ms ease; }
+.item:hover, .item:focus-within { border-color: var(--primary); background: var(--canvas); }
+.item p { margin: 6px 0; }
+.item a { min-height: 44px; display: inline-flex; align-items: center; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 16px; margin: 16px 0 0; }
+.meta div { min-width: 0; }
+.meta dt { color: var(--muted); font-size: 12px; }
+.meta dd { margin: 6px 0 0; overflow-wrap: anywhere; }
+.note { color: var(--muted); font-size: 13px; border-left: 3px solid var(--primary); padding: 8px 14px; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
+.review { display: grid; gap: 20px; }
+.watermark { padding: 14px; border: 1px solid var(--warning); border-radius: 8px; color: var(--warning); font-size: 13px; font-weight: 600; }
+.checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
+.checkbox input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; }
+.history { padding: 0; list-style: none; display: grid; gap: 16px; }
+.history details { padding: 16px; border: 1px solid var(--border); border-radius: 9px; }
+.history summary { cursor: pointer; min-height: 32px; }
+.stack :is(textarea,select,summary):focus-visible, .field :is(textarea,select):focus-visible, .scope select:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.tabs button { min-height: 44px; }
+@media (max-width: 900px) { .fields { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 640px) { .panel { padding: 18px; } .item { padding: 14px; } .actions { align-items: stretch; } .actions :global(.button) { flex-grow: 1; } }
+@media (prefers-reduced-motion: reduce) { .item { transition: none; } }
