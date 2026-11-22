@@ -25,6 +25,7 @@ const buttonVariants = cva("button", {
 type ButtonProps = ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    loading?: boolean;
   };
 
 export function Button({
@@ -33,6 +34,7 @@ export function Button({
   size,
   variant,
   type = "button",
+  loading = false,
   ...props
 }: ButtonProps) {
   const classes = cn(buttonVariants({ variant, size }), className);
@@ -41,5 +43,5 @@ export function Button({
     return <Slot className={classes} {...props} />;
   }
 
-  return <button className={classes} type={type} {...props} />;
+  return <button className={classes} type={type} {...props} aria-busy={loading || undefined} disabled={loading || props.disabled} />;
 }

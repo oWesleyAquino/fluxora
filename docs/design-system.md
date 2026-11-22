@@ -72,3 +72,17 @@ Situação operacional e prazo são dimensões distintas. Tarefas em andamento s
 Financeiro reutiliza `ChargeBadge` em equipe e portal: quitada verde, parcial roxa, pendente âmbar, vencida vermelha e cancelada/reembolsada neutras. Parcial vencida apresenta simultaneamente “Parcialmente paga” e “Saldo vencido”; pagamento informado ganha “Em processamento” azul, sem equivaler a liquidação ou conciliação. Não há alteração de valores, ledger ou datas para obter cores.
 
 Agenda preserva estados existentes: solicitada neutra, agendada roxa, confirmada/realizada verdes, aguardando âmbar, cancelada neutra e falta vermelha. Quando há chegada e registro clínico em rascunho, equipe visualiza “Em atendimento · rascunho” azul como apresentação derivada; não é novo estado persistido nem prova de realização. Portal mantém apenas a situação administrativa, sem consultar notas internas.
+
+## Programa de Design System — 2026-11-21
+
+Complemento implementado a partir de [[06 - Recursos/Diretriz_Design_System_SaaS]], sem substituir as decisões originais acima. Fontes de UX, arquitetura e Golden Circle, jornadas, testes e limites estão detalhados em `design-system-2026.md`.
+
+- Foundations centralizadas em `src/app/tokens.css`, com os nomes e as cores aprovados para os temas claro e escuro.
+- Escalas de tipografia, espaço, raios, elevação e motion; aliases de geometria e superfícies; contorno de campos distinguível das divisórias.
+- Módulos existentes passam a reutilizar raios e bordas de campo. Estados semânticos anteriores são preservados.
+- Header contextual `WorkspaceContext`, derivado da rota; sidebar com rolagem e indicação de página atual; navegação mobile conserva o Drawer acessível.
+- Indicadores com ícones contextuais, números tabulares, contraste e hierarquia; agenda e indicadores clínicos precedem atividades administrativas.
+- `Feedback`, `LoadingState` e `Skeleton` integram o aviso de falha de armazenamento e o carregamento de rota. `Button` aceita `loading` com `aria-busy` e bloqueio do acionamento.
+- No celular, indicadores em duas colunas e formulários com tamanho de texto de 16 px; suporte a foco e movimento reduzido.
+
+O registro literal da direção “A+B+C” não foi localizado nas buscas da execução. A aplicação preserva a direção efetivamente documentada: violeta, Inter, espaço de trabalho clínico operacional e portal com leitura confortável. A equivalência com “A+B+C” permanece pendente, sem interpretação inventada.

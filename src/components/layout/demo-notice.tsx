@@ -3,6 +3,7 @@ import { useClinicCatalog } from "@/components/providers/clinic-catalog";
 
 import { Info } from "lucide-react";
 import { useClinicData } from "@/components/providers/clinic-data-provider";
+import { Feedback } from "@/components/ui/feedback";
 
 import { shortDate } from "@/lib/clinic/selectors";
 
@@ -19,7 +20,7 @@ const { clinic } = useClinicCatalog();
         <small>{clinic.name} · Cenário de {shortDate(clinic.referenceDate)}, {clinic.referenceTime} · horário de Brasília</small>
       </span>
     </aside>
-    {storageError && <p role="alert" className="storage-error">{storageError}</p>}
+    {storageError && <Feedback className="storage-error" tone="error" title="Não foi possível preservar esta alteração">{storageError}</Feedback>}
     </>
   );
 }

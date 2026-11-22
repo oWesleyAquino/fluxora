@@ -1,4 +1,4 @@
-.viewport { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; border-radius: 12px; }
+.viewport { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; border-radius: var(--radius-card); }
 .viewport:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .table { width: 100%; min-width: 960px; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.6; }
 .table th { padding: 18px 16px; text-align: left; vertical-align: middle; color: var(--muted); background: var(--canvas); font-weight: 600; }

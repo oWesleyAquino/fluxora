@@ -5,13 +5,13 @@
 .panel p { margin: 8px 0; overflow-wrap: anywhere; }
 .heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
 .nav { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding: 0 0 16px; }
-.nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 12px; border-radius: 9px; color: var(--muted); font-size: 13px; text-decoration: none; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 12px; border-radius: var(--radius-control); color: var(--muted); font-size: 13px; text-decoration: none; }
 .nav a:hover { background: var(--surface); color: var(--primary); }
 .nav a[aria-current=page] { background: var(--soft); color: var(--primary); font-weight: 600; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 20px; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 16px; }
 .field { display: grid; gap: 8px; min-width: 0; font-size: 13px; font-weight: 600; align-content: start; }
-.field :is(input,select,textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; color: var(--text); background: var(--surface); font: inherit; font-weight: 400; }
+.field :is(input,select,textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border-control); border-radius: var(--radius-control); color: var(--text); background: var(--surface); font: inherit; font-weight: 400; }
 .field :is(select,textarea):focus-visible,.root summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .field textarea { min-height: 90px; resize: vertical; }
 .group { padding: 16px; border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
@@ -27,13 +27,13 @@
 .actions :global(.button) { min-height: 44px; }
 .muted { font-size: 13px; line-height: 1.6; color: var(--muted); }
 .note { padding: 14px 16px; border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; background: var(--canvas); font-size: 13px; line-height: 1.6; }
-.error { padding: 14px; color: var(--danger); border: 1px solid var(--danger); border-radius: 9px; font-size: 14px; }
+.error { padding: 14px; color: var(--danger); border: 1px solid var(--danger); border-radius: var(--radius-control); font-size: 14px; }
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .item { border: 1px solid var(--border); border-radius: 10px; padding: 18px; min-width: 0; overflow-wrap: anywhere; }
 .item h3 { margin-top: 0; }
 .link { display: inline-flex; min-height: 44px; align-items: center; color: var(--primary); text-underline-offset: 4px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr)); gap: 16px; }
-.stat { display: grid; gap: 12px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; }
+.stat { display: grid; gap: 12px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); color: var(--text); text-decoration: none; }
 .stat strong { font-size: 28px; line-height: 1.1; }
 .stat span { color: var(--muted); font-size: 13px; }
 .stat:hover { border-color: var(--primary); }

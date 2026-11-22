@@ -4,7 +4,7 @@ import { useClinicData } from "@/components/providers/clinic-data-provider";
 import { preferredHome } from "@/lib/admin/permissions";
 import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useRef, useState, useTransition, type FormEvent } from "react";
 import { useDemoSession } from "@/components/providers/demo-session-provider";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -12,6 +12,7 @@ import { demoAccounts, findDemoAccount } from "@/lib/demo-auth";
 
 export function LoginForm() {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const { data } = useClinicData();
   const { selectProfile, storageError } = useDemoSession();
   const [email, setEmail] = useState("");
@@ -22,6 +23,7 @@ export function LoginForm() {
   const [pending, startTransition] = useTransition();
 
   function fillVisitorCredentials() {
+    formRef.current?.querySelectorAll("input").forEach((field) => field.setCustomValidity(""));
     setEmail(demoAccounts.visitor.email);
     setPassword(demoAccounts.visitor.password);
     setError("");
@@ -61,7 +63,7 @@ export function LoginForm() {
         <ThemeToggle />
       </div>
 
-      <form className="login-fields" onSubmit={handleSubmit} aria-busy={pending}>
+      <form ref={formRef} className="login-fields" onSubmit={handleSubmit} aria-busy={pending}>
         <div>
           <label className="field-label" htmlFor="email">
             E-mail
@@ -72,9 +74,16 @@ export function LoginForm() {
             id="email"
             name="email"
             onChange={(event) => {
+              event.target.setCustomValidity("");
               setEmail(event.target.value);
               setError("");
               setNotice("");
+            }}
+            onInvalid={(event) => {
+              const field = event.currentTarget;
+              field.setCustomValidity(field.validity.valueMissing
+                ? "Informe o e-mail da conta demonstrativa."
+                : "Informe um e-mail válido, como visitante@crmfluxora.com.");
             }}
             placeholder="voce@clinica.com"
             required
@@ -92,10 +101,12 @@ export function LoginForm() {
             id="password"
             name="password"
             onChange={(event) => {
+              event.target.setCustomValidity("");
               setPassword(event.target.value);
               setError("");
               setNotice("");
             }}
+            onInvalid={(event) => event.currentTarget.setCustomValidity("Informe a senha da conta demonstrativa.")}
             placeholder="Digite sua senha"
             required
             type={showPassword ? "text" : "password"}

@@ -4,7 +4,7 @@
 .panel h3 { margin: 0 0 8px; font-size: 15px; }
 .panel p { overflow-wrap: anywhere; }
 .scope { display: grid; gap: 8px; max-width: 520px; }
-.scope select, .field :is(input,select,textarea), .search { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; background: var(--surface); color: var(--text); font: inherit; }
+.scope select, .field :is(input,select,textarea), .search { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-control); padding: 10px 12px; background: var(--surface); color: var(--text); font: inherit; }
 .field textarea { resize: vertical; line-height: 1.65; }
 .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .field { display: grid; gap: 8px; min-width: 0; }
@@ -13,7 +13,7 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
 .actions :global(.button) { min-height: 44px; }
 .list { display: grid; gap: 12px; padding: 0; margin: 16px 0; list-style: none; }
-.item { padding: 18px; border: 1px solid var(--border); border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; min-width: 0; transition: border-color 160ms ease, background-color 160ms ease; }
+.item { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-card); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; min-width: 0; transition: border-color 160ms ease, background-color 160ms ease; }
 .item:hover, .item:focus-within { border-color: var(--primary); background: var(--canvas); }
 .item p { margin: 6px 0; }
 .item a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -28,7 +28,7 @@
 .checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
 .checkbox input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; }
 .history { padding: 0; list-style: none; display: grid; gap: 16px; }
-.history details { padding: 16px; border: 1px solid var(--border); border-radius: 9px; }
+.history details { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-control); }
 .history summary { cursor: pointer; min-height: 32px; }
 .stack :is(textarea,select,summary):focus-visible, .field :is(textarea,select):focus-visible, .scope select:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }

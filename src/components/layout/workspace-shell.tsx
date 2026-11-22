@@ -6,11 +6,12 @@ import {profileId,actorPerson} from "@/lib/admin/permissions";
 import type { Capability } from "@/lib/admin/types";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, Menu, Search } from "lucide-react";
+import { ChevronLeft, Menu } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useDemoSession } from "@/components/providers/demo-session-provider";
 import { DemoNotice } from "@/components/layout/demo-notice";
 import { WorkspaceNavigation } from "@/components/layout/workspace-navigation";
+import { WorkspaceContext } from "@/components/layout/workspace-context";
 import { Button } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -73,11 +74,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               size="icon" variant="ghost">
               <ChevronLeft size={17} aria-hidden="true" className={collapsed ? "rotate-chevron" : ""} />
             </Button>
-            <label className="header-search">
-              <Search size={15} aria-hidden="true" />
-              <input aria-label="Busca geral indisponível nesta etapa" disabled
-                placeholder="Busca geral · em breve" type="search" />
-            </label>
+            <WorkspaceContext />
           </div>
           <div className="header-actions">
             {preferences.notifications&&permitted("projects.view")&&<Link className="header-task-reminder" aria-label={`${taskCount} tarefas administrativas pendentes`} href={`/workspace/${routeRole==="doctor"?"medico":routeRole==="reception"?"recepcao":"financeiro"}/projetos/minhas-tarefas`}>{taskCount} tarefas</Link>}

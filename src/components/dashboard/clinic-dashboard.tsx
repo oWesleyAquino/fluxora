@@ -4,6 +4,7 @@ import { useClinicCatalog } from "@/components/providers/clinic-catalog";
 import { ProjectsSummary } from "@/components/projects/summary";
 import Link from "next/link";
 import { useState } from "react";
+import { CalendarDays, Clock3, UsersRound, CircleCheck } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AppointmentStatusBadge } from "@/components/ui/status";
@@ -17,7 +18,8 @@ import { dateLabel, occupiesSlot, patientById, shortDate, sortAppointments, stat
 import type { DemoRole } from "@/lib/demo-auth";
 
 function Stat({ label, value, detail, four = false }: { label: string; value: string; detail: string; four?: boolean }) {
-  return <Card className={`stat-card ${four ? "grid-span-3" : "grid-span-4"}`}><span className="stat-label">{label}</span><strong className="stat-value">{value}</strong><span className="stat-detail">{detail}</span></Card>;
+  const Icon = label.includes("aguardando") ? UsersRound : label.includes("Próximo") ? Clock3 : label.includes("disponíveis") ? CircleCheck : CalendarDays;
+  return <Card className={`stat-card ${four ? "grid-span-3" : "grid-span-4"}`}><span className="stat-top"><span className="stat-label">{label}</span><span className="stat-symbol"><Icon size={17} aria-hidden="true" /></span></span><strong className="stat-value">{value}</strong><span className="stat-detail">{detail}</span></Card>;
 }
 function Panel({ title, description, children, wide = false }: { title: string; description: string; children: React.ReactNode; wide?: boolean }) {
   return <Card className={wide ? "grid-span-7" : "grid-span-5"}><CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{description}</CardDescription></div></CardHeader><CardContent>{children}</CardContent></Card>;
@@ -55,7 +57,6 @@ const { services, clinic, availableSlots, professionalById, serviceById, roomByI
       <div className="page-heading"><div><h1>{titles[role]}</h1><p>{descriptions[role]}</p></div>
         {(role === "doctor" || role === "reception") && <Button asChild variant="outline"><Link href={`/workspace/${role === "doctor" ? "medico" : "recepcao"}/agenda`}>Abrir agenda</Link></Button>}
       </div>
-      {(role === "doctor" || role === "reception") && <ProjectsSummary audience={role} />}
       {notice && <p role="status" className="action-notice">{notice}</p>}
       <div className="dashboard-grid">
         {role === "doctor" && <>
@@ -86,6 +87,7 @@ const { services, clinic, availableSlots, professionalById, serviceById, roomByI
           <Card className="grid-span-12"><CardContent><h2>Cobranças e pacotes</h2><p>Consulte seus vencimentos, simule pagamentos e visualize recibos fictícios.</p><Link href="/portal/paciente/financeiro">Abrir meu financeiro</Link></CardContent></Card>
         </>}
       </div>
+      {(role === "doctor" || role === "reception") && <div className="dashboard-followup"><ProjectsSummary audience={role} /></div>}
     </>
   );
 }

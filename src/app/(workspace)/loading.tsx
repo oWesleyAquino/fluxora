@@ -1,3 +1,5 @@
+import { LoadingState, Skeleton } from "@/components/ui/feedback";
+
 export default function Loading() {
-  return <p className="route-loading" role="status">Carregando experiência demonstrativa…</p>;
+  return <div className="ds-route-loading"><LoadingState label="Carregando experiência demonstrativa…" /><Skeleton /><Skeleton /></div>;
 }
