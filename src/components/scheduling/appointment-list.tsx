@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useClinicCatalog } from "@/components/providers/clinic-catalog";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AppointmentStatusBadge, appointmentTones } from "@/components/ui/status";
 
@@ -24,6 +24,7 @@ const { serviceById, roomById, professionalById, clinic } = useClinicCatalog();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [panelVersion, setPanelVersion] = useState(0);
+  const descriptionId = useId();
   return (
     <>
       {appointments.length === 0 ? <p className="empty-state">Nenhum agendamento para os filtros selecionados.</p> : (
@@ -31,9 +32,10 @@ const { serviceById, roomById, professionalById, clinic } = useClinicCatalog();
           {appointments.map((entry) => (
             <button key={entry.id} type="button" className={`timeline-item appointment-trigger status-${entry.status === "arrived" && data.encounters.some(e => e.appointmentId === entry.id && e.status === "draft") ? "info" : appointmentTones[entry.status]}`} data-status={entry.status}
               data-appointment-id={entry.id}
-              aria-description={timeRange(entry)}
+              aria-describedby={`${descriptionId}-${entry.id}`}
               aria-haspopup="dialog" aria-expanded={open && selectedId === entry.id}
               onClick={() => { setSelectedId(entry.id); setPanelVersion((value) => value + 1); setOpen(true); }}>
+              <span hidden id={`${descriptionId}-${entry.id}`}>Horário: {timeRange(entry)}</span>
               <time className="timeline-time">{entry.time}</time>
               <span className="timeline-event"><span className="timeline-marker" aria-hidden="true" />
                 <span><strong>{patientById(entry.patientId, data.patients).name}</strong>
