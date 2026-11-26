@@ -60,7 +60,7 @@ const { professionals, clinic, rooms, admin, preferences, permitted, authorizedU
       <div className="page-heading">
         <div><h1>{role === "doctor" ? "Minha agenda" : "Agenda da recepção"}</h1>
           <p>{role === "doctor" ? `${professionals.find((entry) => entry.id === clinicalProfessionalId)!.name} · Seus horários, pacientes e salas de atendimento.` : "Organize os agendamentos da equipe da Clínica Aurora."}</p></div>
-        {role === "reception" && <Button disabled={!ready || Boolean(storageError) || closedDay || !permitted("agenda.edit")} onClick={() => { setVersion((value) => value + 1); setCreating(true); }}><Plus size={16} aria-hidden="true" />Novo agendamento</Button>}
+        {role === "reception" && <Button disabled={!ready || Boolean(storageError) || closedDay || !permitted("agenda.edit")} onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setVersion((value) => value + 1); setCreating(true); }}><Plus size={16} aria-hidden="true" />Novo agendamento</Button>}
       </div>
       <Card className="agenda-toolbar">
         <div className="agenda-date-controls">

@@ -13,6 +13,7 @@
 # testing
 /coverage
 /test-results/
+/test-results-public/
 /playwright-report/
 
 # next.js
@@ -41,3 +42,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Higiene de publicação do portfólio
+.vercel/
+.env*
+node_modules/
+.next/
+out/
+dist/
+test-results/
+playwright-report/
+**/perfil-chrome*/
+**/chrome-profile*/
+*.log
+*.tsbuildinfo

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./creative.css";
 import { DemoSessionProvider } from "@/components/providers/demo-session-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ClinicDataProvider } from "@/components/providers/clinic-data-provider";

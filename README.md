@@ -127,3 +127,15 @@ Nada é enviado ou publicado por esses documentos. Para evolução: central docu
 ## Licença e créditos
 
 Não há licença de distribuição definida para o código deste projeto; o titular deverá escolhê-la antes de oferecer reutilização pública. Não presumir uma licença permissiva. Dependências mantêm suas próprias licenças. Créditos: Next.js/React, Tailwind CSS, Radix, Zod, React Hook Form, Lucide, next-themes, Playwright e Inter. Não foram usados logotipos de clínicas reais ou imagens pessoais.
+
+
+## QA final e execução independente · 2026-11-25
+
+[Case, execução e checklist de publicação](docs/2026-11-25%20-%20Case%20e%20aprovacao.md).
+
+Comando após build: `npm run start -- --hostname 127.0.0.1 --port 4303`. URL: http://127.0.0.1:4303/ . Cada aplicação tem aprovação separada; os resultados de Chromium, Firefox e WebKit estão no relatório da Fase 03. WebKit não equivale a Safari real. Publicação permanece pendente.
+
+
+## Versão aprovada para publicação · 2026-11-26
+
+Aprovação visual individual informada pelo usuário na Fase 04. Identidade, funcionalidades e limitações demonstrativas preservadas. [Case e checklist](docs/2026-11-25%20-%20Case%20e%20aprovacao.md). Safari real, dispositivos físicos, leitores de tela, Core Web Vitals de campo e direitos/licenças continuam pendentes de conferência, sem declaração de aprovação automática. Screenshots locais da versão modernizada em `docs/case-fase04/`.
