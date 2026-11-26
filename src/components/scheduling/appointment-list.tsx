@@ -3,7 +3,7 @@ import { useClinicCatalog } from "@/components/providers/clinic-catalog";
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { AppointmentStatusBadge, appointmentTones, appointmentStatusText } from "@/components/ui/status";
+import { AppointmentStatusBadge, appointmentTones } from "@/components/ui/status";
 
 import { patientById, timeRange } from "@/lib/clinic/selectors";
 import type { Appointment } from "@/lib/clinic/types";
