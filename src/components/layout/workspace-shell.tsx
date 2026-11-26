@@ -78,7 +78,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           </div>
           <div className="header-actions">
             {preferences.notifications&&permitted("projects.view")&&<Link className="header-task-reminder" aria-label={`${taskCount} tarefas administrativas pendentes`} href={`/workspace/${routeRole==="doctor"?"medico":routeRole==="reception"?"recepcao":"financeiro"}/projetos/minhas-tarefas`}>{taskCount} tarefas</Link>}
-            <Link className="header-personal-settings" aria-label="Minhas configurações" href={`/workspace/${routeRole==="doctor"?"medico":routeRole==="reception"?"recepcao":"financeiro"}/configuracoes`}>Preferências</Link>
+            <Link className="header-personal-settings" aria-label="Preferências — minhas configurações" href={`/workspace/${routeRole==="doctor"?"medico":routeRole==="reception"?"recepcao":"financeiro"}/configuracoes`}>Preferências</Link>
             <Button asChild size="sm" variant="outline">
               <Link href="/demo"><span className="profile-switch-label">Trocar perfil</span><span className="profile-switch-mobile">Perfis</span></Link>
             </Button>

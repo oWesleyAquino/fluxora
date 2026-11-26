@@ -1,4 +1,6 @@
 /* Fase 02 · precisão clínica: hierarquia estável e transições de contexto. */
+/* Contraste de texto sobre o tint primário, incluindo portal e avatar. */
+.avatar,.portal-nav a[aria-current="page"]{color:var(--primary-hover)}
 .workspace-content{background-image:linear-gradient(180deg,color-mix(in srgb,var(--primary) 3%,transparent),transparent 340px)}
 .workspace-content>.page-heading{border-bottom:1px solid var(--border);padding-bottom:24px}.page-heading h1{letter-spacing:-.04em}.page-heading>div{min-width:0}
 .stat-card{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 97%,var(--primary)));box-shadow:0 3px 16px color-mix(in srgb,var(--text) 3%,transparent)}

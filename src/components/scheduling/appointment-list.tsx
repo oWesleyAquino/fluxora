@@ -31,7 +31,7 @@ const { serviceById, roomById, professionalById, clinic } = useClinicCatalog();
           {appointments.map((entry) => (
             <button key={entry.id} type="button" className={`timeline-item appointment-trigger status-${entry.status === "arrived" && data.encounters.some(e => e.appointmentId === entry.id && e.status === "draft") ? "info" : appointmentTones[entry.status]}`} data-status={entry.status}
               data-appointment-id={entry.id}
-              aria-label={`${timeRange(entry)} · ${patientById(entry.patientId, data.patients).name} · ${serviceById(entry.serviceId).name} · ${appointmentStatusText(entry.status, entry.status === "arrived" && data.encounters.some(e => e.appointmentId === entry.id && e.status === "draft"))}`}
+              aria-description={timeRange(entry)}
               aria-haspopup="dialog" aria-expanded={open && selectedId === entry.id}
               onClick={() => { setSelectedId(entry.id); setPanelVersion((value) => value + 1); setOpen(true); }}>
               <time className="timeline-time">{entry.time}</time>
